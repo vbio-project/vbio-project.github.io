@@ -323,7 +323,7 @@ with VProtClient("http://127.0.0.1:8000") as client:
     { title: "End-to-End Pipelines (Works Together)", sub: "RFantibody, BoltzGen, Germinal, and vprot serve tracks", cat: "SECTION", href: "#pipelines" },
     { title: "4-Arch Verified Benchmarks & Oracle Parity", sub: "A100, L40S, H200, RTX PRO 6000 sealed results", cat: "BENCHMARKS", href: "#benchmarks" },
     { title: "Hardware Compatibility Matrix", sub: "NVIDIA CUDA, Apple Silicon Metal, AMD ROCm", cat: "SECTION", href: "#hardware" },
-    { title: "vProt Documentation", sub: "vbio-project.github.io/vprot", cat: "EXTERNAL ↗", href: "https://vbio-project.github.io/vprot/", external: true },
+    { title: "vProt Documentation", sub: "vprot.vbio.dev", cat: "EXTERNAL ↗", href: "https://vprot.vbio.dev/", external: true },
     { title: "vbio-project on GitHub", sub: "github.com/vbio-project", cat: "EXTERNAL ↗", href: "https://github.com/vbio-project", external: true },
   ];
 
