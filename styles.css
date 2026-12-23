@@ -330,11 +330,16 @@ code {
 .hero-title {
   margin: 0 auto 20px;
   max-width: 940px;
-  font-size: clamp(2.35rem, 4.9vw, 3.85rem);
+  font-size: clamp(2.25rem, 4.7vw, 3.7rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.09;
   letter-spacing: -0.036em;
   text-wrap: balance;
+}
+
+.hero-italic {
+  font-style: italic;
+  font-weight: 700;
 }
 
 .gradient-text {
