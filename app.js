@@ -23,12 +23,11 @@
   const QS_MATRIX = {
     cuda12: {
       meta: "NVIDIA CUDA 12 · prebuilt fatbin, no nvcc required",
-      note: "Covers Ampere (sm_80), Ada (sm_89), Hopper (sm_90), Blackwell (sm_120), and DGX Spark (sm_121).",
-      install: `git clone --recursive https://github.com/vbio-project/vprot.git && cd vprot
-pip install -e ".[cuda12]"
+      note: "Covers Ampere (sm_80), Ada (sm_89), Hopper (sm_90), Blackwell (sm_120), and DGX Spark (sm_121). v0.2 core audited; v0.3 engines & vbio-core are experimental.",
+      install: `pip install "vbio-core[prot]"                 # Hub + vProt v0.3.0 (PyPI)
 vprot fetch --all                             # SHA-256 verified native binaries
 vprot weights setup --engine vprot-rfantibody # upstream download + license notice
-vprot engines                                 # verify binaries & weights`,
+vbio info && vbio engines                     # verify GPU, arms & weights`,
       cli: `# Unified Hub CLI (defaults to --fast; add --exact for strict IEEE FP32)
 vprot run --engine vprot-rfantibody \\
   --target target.pdb --framework framework.pdb \\
@@ -45,12 +44,11 @@ with VProtClient("http://127.0.0.1:8000") as client:
     },
     cuda13: {
       meta: "NVIDIA CUDA 13 · prebuilt fatbin (Hopper / Blackwell / DGX Spark)",
-      note: "Prebuilt CUDA 13 binaries for x86_64 and aarch64 (GB10 / Grace Blackwell) with static cudart.",
-      install: `git clone --recursive https://github.com/vbio-project/vprot.git && cd vprot
-pip install -e ".[cuda13]"
+      note: "Prebuilt CUDA 13 binaries for x86_64 and aarch64 (GB10 / Grace Blackwell) with static cudart. v0.3 additions are experimental.",
+      install: `pip install "vbio-core[prot]"                 # Hub + vProt v0.3.0 (PyPI)
 vprot fetch --all --cuda cuda13               # SHA-256 verified CUDA 13 binaries
 vprot weights setup --engine vprot-boltzgen
-vprot engines`,
+vbio info && vbio engines`,
       cli: `# BoltzGen all-atom binder design (--fast BF16 Tensor Cores)
 vprot run --engine vprot-boltzgen \\
   --yaml-path design_spec.yaml \\
@@ -70,7 +68,7 @@ res = vprot.run(
     },
     metal: {
       meta: "Apple Silicon Metal (M1–M4) · Xcode Command Line Tools only",
-      note: "Uses unified memory + MTLMathModeSafe (--exact) and Metal Performance Shaders (--fast). No PyTorch GPU runtime needed.",
+      note: "Uses unified memory + MTLMathModeSafe (--exact) and Metal Performance Shaders (--fast). v0.2 core verified; expanded v0.3 Metal engines are experimental.",
       install: `git clone --recursive https://github.com/vbio-project/vprot.git && cd vprot
 pip install -e ".[dev]"
 bash vprot/_build/build_ext.sh --with-vprot-bins
@@ -89,12 +87,12 @@ with VProtClient("http://127.0.0.1:8000") as client:
     out = client.inverse_fold(pdb_path="vhh.pdb", model="vprot-mpnn", num_seqs=8)`,
     },
     rocm: {
-      meta: "AMD ROCm / HIP (v0.3 in active development)",
-      note: "Targeting CDNA1 (MI100 gfx908), CDNA2 (MI210 gfx90a), CDNA3 (MI300X gfx942), and RDNA3 (gfx1100) using the exact same .cudw weights.",
-      install: `# AMD ROCm / HIP backend is in active bring-up for vProt v0.3
+      meta: "AMD ROCm / HIP · Experimental (v0.3, build from source)",
+      note: "Experimental AMD ROCm/HIP backend targeting CDNA1 (MI100 gfx908), CDNA2 (MI210 gfx90a), CDNA3 (MI300X gfx942), and RDNA3 (gfx1100) using the exact same .cudw weights.",
+      install: `# Experimental AMD ROCm / HIP backend (vProt v0.3 — build from source)
 git clone --recursive https://github.com/vbio-project/vprot.git && cd vprot
-git checkout feat/v0.3-models
-# Track progress & build instructions in vbio-project/vprot`,
+pip install "vbio-core" && pip install -e .
+bash vprot/_build/build_ext.sh --rocm --all`,
       cli: `# Identical CLI interface across CUDA, Metal, and upcoming ROCm builds
 vprot run --engine vprot-mpnn --pdb vhh.pdb --num-seqs 8 --out-dir out_mpnn`,
       serve: `# Identical resident serving interface across GPU backends

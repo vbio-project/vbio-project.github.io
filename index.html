@@ -91,9 +91,9 @@
         <img src="assets/vbio-logo.png" class="hero-logo" alt="vBio Project logo" width="64" height="64" />
       </div>
 
-      <a href="https://github.com/vbio-project/vprot" target="_blank" rel="noopener noreferrer" class="news-ticker">
+      <a href="https://github.com/vbio-project/vbio" target="_blank" rel="noopener noreferrer" class="news-ticker">
         <span class="ticker-badge mono">RELEASE</span>
-        <span class="ticker-text"><strong>vProt v0.2.0</strong> live for CUDA 12/13 &amp; Apple Silicon Metal · <strong>v0.3</strong> (+13 engines &amp; AMD ROCm) in progress</span>
+        <span class="ticker-text"><strong>vBio v0.1.0</strong> &amp; <strong>vProt v0.3.0</strong> live on PyPI · v0.3 engines, AMD ROCm &amp; AI Agents MCP are <strong>experimental</strong></span>
         <span class="ticker-arrow">→</span>
       </a>
 
@@ -124,12 +124,12 @@
       <div class="bento-grid">
         <a href="#engines" class="bento-card bento-featured" data-accent="cyan">
           <div class="bento-top">
-            <span class="dot-tag mono"><span class="dot dot-cyan"></span>PROTEINS · LIVE v0.2.0</span>
+            <span class="dot-tag mono"><span class="dot dot-cyan"></span>PROTEINS · LIVE v0.3.0</span>
             <span class="card-arrow">→</span>
           </div>
           <div class="bento-body">
             <h3>vProt</h3>
-            <p>Native CUDA &amp; Metal inference, de novo binder design, inverse folding, and Amber99SB relaxation behind one unified Hub &amp; resident HTTP/SSE server.</p>
+            <p>Native CUDA, Metal &amp; ROCm inference, de novo binder design, inverse folding, and Amber99SB relaxation behind one unified Hub &amp; resident HTTP/SSE server. <em>(v0.2 core audited; v0.3 additions &amp; ROCm experimental.)</em></p>
           </div>
           <div class="bento-meta mono">
             <span class="gh-stat"><span class="star-accent">★</span> <span data-gh-stars>42</span> stars</span>
@@ -161,7 +161,7 @@
 
       <div class="callout-strip">
         <span class="callout-pill mono">MODULAR · EXACT · FAST</span>
-        <p>Install only the models you need under their upstream licenses — run direct reference or strict <code>--exact</code> mode for verification, and native <code>--fast</code> kernels for scale.</p>
+        <p>Install only the models you need under their upstream licenses — run <code>--exact</code> for FP32 verification, <code>--fast</code> for native GPU speed, or <code>--upstream</code> passthrough. <em>Note: <code>vbio-core</code>, AI Agents (<code>vbio mcp</code>), v0.3 engines &amp; ROCm are experimental.</em></p>
         <a href="https://vprot.vbio.dev/ORACLE_PARITY_REPORT/" target="_blank" rel="noopener noreferrer" class="callout-link mono">Parity Report ↗</a>
       </div>
     </section>
@@ -223,7 +223,7 @@
               <button type="button" class="cfg-pill active" data-platform="cuda12">CUDA 12</button>
               <button type="button" class="cfg-pill" data-platform="cuda13">CUDA 13</button>
               <button type="button" class="cfg-pill" data-platform="metal">Apple Silicon Metal</button>
-              <button type="button" class="cfg-pill" data-platform="rocm">AMD ROCm <span class="mini-badge">v0.3</span></button>
+              <button type="button" class="cfg-pill" data-platform="rocm">AMD ROCm <span class="mini-badge">experimental</span></button>
             </div>
           </div>
 
@@ -494,11 +494,11 @@
         </article>
       </div>
 
-      <!-- Upcoming v0.3 Expansion Bar -->
+      <!-- v0.3 Experimental Expansion Bar -->
       <div class="v03-banner">
         <div class="v03-left">
-          <span class="dot-tag mono"><span class="dot dot-cyan"></span>IN PROGRESS · vPROT v0.3 (CUDA &amp; METAL VERIFIED, AMD ROCm IN BRING-UP)</span>
-          <p>13 new native engines expanding across pLMs, inverse folding, all-atom diffusion, and differentiable binder design:</p>
+          <span class="dot-tag mono"><span class="dot dot-amber"></span>EXPERIMENTAL · vPROT v0.3 EXPANSION (CUDA, METAL &amp; AMD ROCm)</span>
+          <p>13 new native engines shipped in <code>v0.3.0</code> — marked <strong>experimental</strong> while multi-GPU long-horizon audits and community testing continue (issues &amp; PRs welcome):</p>
         </div>
         <div class="v03-chips mono">
           <span>ESM-C</span>
@@ -704,16 +704,16 @@
               <li class="hw-row">
                 <div>
                   <strong>Apple Silicon Metal</strong>
-                  <span class="mono">M1 / M2 / M3 / M4 Unified Memory · Xcode CLT only · MTLMathModeSafe</span>
+                  <span class="mono">M1 / M2 / M3 / M4 Unified Memory · Xcode CLT only · v0.2 core verified, v0.3 engines experimental</span>
                 </div>
-                <span class="status-pill status-live mono">LIVE</span>
+                <span class="status-pill status-live mono">LIVE · EXP v0.3</span>
               </li>
               <li class="hw-row">
                 <div>
                   <strong>AMD ROCm / HIP</strong>
-                  <span class="mono">CDNA1 MI100 (gfx908) · CDNA2 MI210 (gfx90a) · CDNA3 MI300X (gfx942) · RDNA3</span>
+                  <span class="mono">CDNA1 MI100 (gfx908) · CDNA2 MI210 (gfx90a) · CDNA3 MI300X (gfx942) · RDNA3 (from source)</span>
                 </div>
-                <span class="status-pill status-dev mono">v0.3 IN PROGRESS</span>
+                <span class="status-pill status-dev mono">EXPERIMENTAL</span>
               </li>
             </ul>
           </div>
@@ -740,9 +740,9 @@
                 <p>Whole-step GPU graph capture keyed by sequence length buckets for minimal host overhead.</p>
               </div>
               <div class="arch-tile">
-                <span class="mono arch-k">SECURITY</span>
-                <strong>Hardened Local Serving</strong>
-                <p>Loopback-bound REST + SSE with CSRF Origin, DNS-rebinding Host, and proxy bypass guards.</p>
+                <span class="mono arch-k">AI AGENTS · EXPERIMENTAL</span>
+                <strong><code>vbio mcp</code> &amp; Sandboxed Serving</strong>
+                <p>Experimental pure-stdlib MCP server, loopback-hardened REST + SSE, CSRF/Host guards, and fail-closed <code>--accept-license</code>.</p>
               </div>
             </div>
           </div>
@@ -838,12 +838,13 @@
             <img src="assets/vbio-logo.png" class="brand-logo" alt="vBio logo" width="28" height="28" />
             <span class="brand-name">vBio Project</span>
           </a>
-          <p>Free and open-source native GPU inference and design engines for AIxBio.</p>
-          <p class="ack">GPU verification supported in part by the University of Pittsburgh Center for Research Computing and Data (<code>RRID:SCR_022735</code>, NIH <code>S10OD028483</code>).</p>
+          <p>Free and open-source native GPU inference and design engines for AIxBiology models. <em>Citation / preprint coming soon.</em></p>
+          <p class="ack">GPU verification supported in part by the University of Pittsburgh Center for Research Computing and Data (<code>RRID:SCR_022735</code>, NIH <code>S10OD028483</code>). This research used the Delta advanced computing and data resource which is supported by the National Science Foundation (award <code>OAC 2005572</code>) and the State of Illinois. Delta is a joint effort of the University of Illinois Urbana-Champaign and its National Center for Supercomputing Applications.</p>
         </div>
 
         <div class="footer-col">
           <h4 class="mono">PROJECTS &amp; DOCS</h4>
+          <a href="https://github.com/vbio-project/vbio" target="_blank" rel="noopener noreferrer">vBio Hub GitHub ↗</a>
           <a href="https://github.com/vbio-project/vprot" target="_blank" rel="noopener noreferrer">vProt GitHub ↗</a>
           <a href="https://vprot.vbio.dev/" target="_blank" rel="noopener noreferrer">vProt Documentation ↗</a>
           <a href="https://vprot.vbio.dev/SERVING_ARCHITECTURE/" target="_blank" rel="noopener noreferrer">Serving &amp; VMM Guide ↗</a>
