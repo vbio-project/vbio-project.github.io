@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vBio — Free, Open-Source Inference &amp; Design Engines for AIxBio</title>
+  <meta name="description" content="Free, open-source, modular GPU engines for biological foundation models — run direct upstream references or optimized native backends with strict numerical parity, across NVIDIA, Apple Silicon, and AMD." />
+  <meta name="theme-color" content="#050608" />
+  <meta property="og:title" content="vBio — Free, Open-Source Inference &amp; Design Engines for AIxBio" />
+  <meta property="og:description" content="Free, open-source, modular GPU engines for biological foundation models — direct upstream references and optimized native backends with strict parity." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vbio.dev/" />
+  <meta property="og:image" content="https://vbio.dev/assets/vbio-logo.png" />
+  <link rel="icon" type="image/png" href="assets/vbio-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Sticky Floating Navbar -->
+  <header class="nav-shell">
+    <nav class="navbar" aria-label="Primary">
+      <a href="#top" class="brand" aria-label="vBio home">
+        <img src="assets/vbio-logo.png" class="brand-logo" alt="vBio logo" width="28" height="28" />
+        <span class="brand-name">vBio</span>
+        <span class="brand-tag mono">vbio.dev</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#top" class="nav-link active">Overview</a>
+        <a href="#engines" class="nav-link">Engines</a>
+        <a href="#quick-start" class="nav-link">Quick Start</a>
+        <a href="#benchmarks" class="nav-link">Benchmarks</a>
+        <a href="#hardware" class="nav-link">Hardware</a>
+        <a href="https://vbio-project.github.io/vprot/" target="_blank" rel="noopener noreferrer" class="nav-link">Docs <span class="ext">↗</span></a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-pill mono" id="openCmdBtn" aria-label="Open command palette">
+          <span>⌘K</span>
+        </button>
+        <button type="button" class="icon-pill" id="themeToggleBtn" aria-label="Toggle light or dark mode" title="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="https://github.com/vbio-project" target="_blank" rel="noopener noreferrer" class="github-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          <span>GitHub</span>
+          <span class="ext">↗</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-orbital" aria-hidden="true">
+        <svg viewBox="0 0 900 320" fill="none">
+          <ellipse cx="450" cy="160" rx="390" ry="96" stroke="url(#orb1)" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+          <ellipse cx="450" cy="160" rx="280" ry="62" stroke="url(#orb2)" stroke-width="1" opacity="0.45"/>
+          <path d="M60 175 C 210 65, 340 255, 450 160 C 560 65, 690 255, 840 145" stroke="url(#orb1)" stroke-width="1.4" opacity="0.55"/>
+          <path d="M60 145 C 210 255, 340 65, 450 160 C 560 255, 690 65, 840 175" stroke="url(#orb2)" stroke-width="1.2" opacity="0.45"/>
+          <circle cx="235" cy="134" r="3.5" fill="#30a2ff"/>
+          <circle cx="450" cy="160" r="4" fill="#00d294"/>
+          <circle cx="665" cy="186" r="3.5" fill="#a685ff"/>
+          <circle cx="330" cy="197" r="2.5" fill="#fdb517"/>
+          <defs>
+            <linearGradient id="orb1" x1="60" y1="160" x2="840" y2="160" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#30a2ff" stop-opacity="0"/>
+              <stop offset="0.3" stop-color="#30a2ff"/>
+              <stop offset="0.7" stop-color="#00d294"/>
+              <stop offset="1" stop-color="#a685ff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="orb2" x1="60" y1="160" x2="840" y2="160" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a685ff" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="#00bcfe"/>
+              <stop offset="1" stop-color="#00d294" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="hero-logo-wrap">
+        <img src="assets/vbio-logo.png" class="hero-logo" alt="vBio Project logo" width="64" height="64" />
+      </div>
+
+      <a href="https://github.com/vbio-project/vprot" target="_blank" rel="noopener noreferrer" class="news-ticker">
+        <span class="ticker-badge mono">RELEASE</span>
+        <span class="ticker-text"><strong>vProt v0.2.0</strong> live for CUDA 12/13 &amp; Apple Silicon Metal · <strong>v0.3</strong> (+13 engines &amp; AMD ROCm) in progress</span>
+        <span class="ticker-arrow">→</span>
+      </a>
+
+      <h1 class="hero-title">
+        Fast, memory-efficient inference &amp; design for<br />
+        <span class="gradient-text">AIxBio.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Free, open-source, modular GPU engines for biological foundation models — run direct upstream references or optimized native backends with strict numerical parity across NVIDIA, Apple Silicon, and AMD.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#quick-start" class="btn btn-primary">
+          <span>Get Started</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="https://vbio-project.github.io/vprot/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <span>Documentation</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#benchmarks" class="btn btn-ghost">
+          <span>Verified Benchmarks</span>
+        </a>
+      </div>
+
+      <!-- Suite Quick-Jump Bento Grid (inspired by openscienceinfra.com) -->
+      <div class="bento-grid">
+        <a href="#engines" class="bento-card bento-featured" data-accent="cyan">
+          <div class="bento-top">
+            <span class="dot-tag mono"><span class="dot dot-cyan"></span>PROTEINS · LIVE v0.2.0</span>
+            <span class="card-arrow">→</span>
+          </div>
+          <div class="bento-body">
+            <h3>vProt</h3>
+            <p>Native CUDA &amp; Metal inference, de novo binder design, inverse folding, and Amber99SB relaxation behind one unified Hub &amp; resident HTTP/SSE server.</p>
+          </div>
+          <div class="bento-meta mono">
+            <span class="gh-stat"><span class="star-accent">★</span> <span data-gh-stars>42</span> stars</span>
+            <span>·</span>
+            <span class="gh-stat"><span data-gh-forks>13</span> forks</span>
+            <span>·</span>
+            <span>Free &amp; Open Source</span>
+            <span>·</span>
+            <span>Apache 2.0</span>
+          </div>
+        </a>
+
+        <a href="#engines" class="bento-card bento-featured" data-accent="emerald">
+          <div class="bento-top">
+            <span class="dot-tag mono"><span class="dot dot-emerald"></span>GENOMICS · COMING SOON</span>
+            <span class="card-arrow">→</span>
+          </div>
+          <div class="bento-body">
+            <h3>vDNA</h3>
+            <p>High-throughput, memory-efficient native GPU inference engine for genomic foundation models, sharing the vBio resident serving and precision architecture.</p>
+          </div>
+          <div class="bento-meta mono">
+            <span>Genomic Foundation Models</span>
+            <span>·</span>
+            <span>Coming Soon</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="callout-strip">
+        <span class="callout-pill mono">MODULAR · EXACT · FAST</span>
+        <p>Install only the models you need under their upstream licenses — run direct reference or strict <code>--exact</code> mode for verification, and native <code>--fast</code> kernels for scale.</p>
+        <a href="https://vbio-project.github.io/vprot/ORACLE_PARITY_REPORT/" target="_blank" rel="noopener noreferrer" class="callout-link mono">Parity Report ↗</a>
+      </div>
+    </section>
+
+    <!-- Core Pillars (inspired by vllm.ai) -->
+    <section class="pillars container">
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon icon-cyan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Fast by Construction</h3>
+          <p>Whole-step CUDA Graphs, fused epilogues, custom Tensor Core &amp; Metal kernels, and length-bucketed continuous batching deliver multi-&times; speedups over upstream Python stacks.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon icon-emerald">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          </div>
+          <h3>Memory-Efficient Serving</h3>
+          <p>CUDA VMM virtualized arenas with physical page trimming (<code>596 MiB</code> reclaimed on idle) and resident model pools eliminate cold-start reloads — up to <code>13.5&times;</code> faster than cold CLI.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon icon-violet">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Verifiably Exact</h3>
+          <p>Every engine passes strict FP32 oracle parity (<code>0.0</code> bit-exact MPNN greedy, <code>0.00018 &Aring;</code> RFantibody, <code>0.00029 &Aring;</code> BoltzGen) before Tensor Core optimization — zero DGL or PyRosetta required.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Quick Start Configurator (inspired by vllm.ai) -->
+    <section class="section-band" id="quick-start">
+      <div class="container qs-grid">
+        <div class="qs-copy">
+          <span class="eyebrow mono">QUICK START</span>
+          <h2 class="section-title">Install in seconds.<br />Serve on any GPU.</h2>
+          <p class="section-desc">
+            Prebuilt SHA-256-verified CUDA 12 &amp; 13 fatbins (<code>x86_64</code> &amp; <code>aarch64</code>) require no local <code>nvcc</code>. On Apple Silicon, compile natively with Xcode Command Line Tools only.
+          </p>
+          <ul class="qs-bullets">
+            <li><span class="qs-check">✓</span> <span>Requires Python 3.10+ (3.12 recommended)</span></li>
+            <li><span class="qs-check">✓</span> <span><code>vprot weights setup</code> downloads upstream weights directly with printed license terms</span></li>
+            <li><span class="qs-check">✓</span> <span>Loopback-hardened REST + SSE serving with Origin/Host guards</span></li>
+            <li><span class="qs-check">✓</span> <span>Single <code>.cudw</code> weight format shared across CUDA, Metal, and ROCm</span></li>
+          </ul>
+          <div class="qs-links">
+            <a href="https://vbio-project.github.io/vprot/getting-started/installation/" target="_blank" rel="noopener noreferrer" class="text-link">Full installation guide →</a>
+            <a href="https://vbio-project.github.io/vprot/licensing/" target="_blank" rel="noopener noreferrer" class="text-link">Model weight licenses →</a>
+          </div>
+        </div>
+
+        <div class="qs-panel">
+          <div class="qs-row">
+            <span class="qs-label mono">PLATFORM</span>
+            <div class="pill-group" role="group" aria-label="Select platform">
+              <button type="button" class="cfg-pill active" data-platform="cuda12">CUDA 12</button>
+              <button type="button" class="cfg-pill" data-platform="cuda13">CUDA 13</button>
+              <button type="button" class="cfg-pill" data-platform="metal">Apple Silicon Metal</button>
+              <button type="button" class="cfg-pill" data-platform="rocm">AMD ROCm <span class="mini-badge">v0.3</span></button>
+            </div>
+          </div>
+
+          <div class="qs-row">
+            <span class="qs-label mono">WORKFLOW</span>
+            <div class="pill-group" role="group" aria-label="Select workflow">
+              <button type="button" class="cfg-pill active" data-workflow="install">Install &amp; Fetch</button>
+              <button type="button" class="cfg-pill" data-workflow="cli">Hub CLI</button>
+              <button type="button" class="cfg-pill" data-workflow="serve">vprot serve</button>
+              <button type="button" class="cfg-pill" data-workflow="python">Python API</button>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <div class="code-header">
+              <span class="mono code-lang" id="qsCodeLang">bash · NVIDIA CUDA 12 (prebuilt, no nvcc needed)</span>
+              <button type="button" class="copy-btn mono" id="copyCodeBtn">Copy</button>
+            </div>
+            <pre><code id="qsCodeBlock" class="mono"></code></pre>
+          </div>
+
+          <p class="qs-footnote" id="qsFootnote">
+            Covers NVIDIA Ampere (sm_80), Ada (sm_89), Hopper (sm_90), Blackwell (sm_120), and DGX Spark (sm_121).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engines by Modality (inspired by openscienceinfra.com) -->
+    <section class="section container" id="engines">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow mono">ENGINES BY MODALITY</span>
+          <h2 class="section-title">One native runtime.<br />Every AIxBio modality.</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter engines by modality">
+          <button type="button" class="filter-tab active" data-filter="all">All <span class="tab-count mono">8</span></button>
+          <button type="button" class="filter-tab" data-filter="design">Design <span class="tab-count mono">4</span></button>
+          <button type="button" class="filter-tab" data-filter="invfold">Inverse Fold <span class="tab-count mono">1</span></button>
+          <button type="button" class="filter-tab" data-filter="structure">Structure &amp; Relax <span class="tab-count mono">2</span></button>
+          <button type="button" class="filter-tab" data-filter="genomics">Genomics <span class="tab-count mono">1</span></button>
+        </div>
+      </div>
+
+      <div class="engine-grid" id="engineGrid">
+        <!-- 01 RFantibody -->
+        <article class="engine-card" data-category="design">
+          <div class="engine-top">
+            <span class="mono engine-num">01</span>
+            <span class="dot-tag mono"><span class="dot dot-violet"></span>DESIGN · vPROT v0.2</span>
+          </div>
+          <h3>vprot-rfantibody</h3>
+          <p class="engine-sub">Zero-DGL resident 3-stage SE(3) antibody diffusion, MPNN, and RF2_Ab pipeline with <code>.qv</code> Quiver streaming.</p>
+          <div class="metric-pair">
+            <div class="metric-cell">
+              <strong class="mono">0.00018 &Aring;</strong>
+              <span>Strict FP32 parity</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">2.87&times;–3.23&times;</strong>
+              <span>Speed &amp; iso-budget yield</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">2.58&times;</strong>
+              <span>Lower peak VRAM</span>
+            </div>
+          </div>
+          <div class="engine-footer">
+            <span class="mono ref-tag">Upstream: RosettaCommons/RFantibody</span>
+            <a href="https://vbio-project.github.io/vprot/engines/rfantibody/" target="_blank" rel="noopener noreferrer" class="card-link mono">Guide ↗</a>
+          </div>
+        </article>
+
+        <!-- 02 BoltzGen -->
+        <article class="engine-card" data-category="design">
+          <div class="engine-top">
+            <span class="mono engine-num">02</span>
+            <span class="dot-tag mono"><span class="dot dot-violet"></span>ALL-ATOM DESIGN · vPROT v0.2</span>
+          </div>
+          <h3>vprot-boltzgen</h3>
+          <p class="engine-sub">Recycled 64-block Pairformer + 24-layer batched all-atom EDM diffusion paired with BoltzIF and resident Boltz-2 refolding.</p>
+          <div class="metric-pair">
+            <div class="metric-cell">
+              <strong class="mono">0.00029 &Aring;</strong>
+              <span>Strict FP32 parity</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">6.75&times;</strong>
+              <span>EDM speedup (4.93&times; trunk)</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">1,831/min</strong>
+              <span>Designs at B=16</span>
+            </div>
+          </div>
+          <div class="engine-footer">
+            <span class="mono ref-tag">Upstream: HannesStark/boltzgen</span>
+            <a href="https://vbio-project.github.io/vprot/engines/boltzgen/" target="_blank" rel="noopener noreferrer" class="card-link mono">Guide ↗</a>
+          </div>
+        </article>
+
+        <!-- 03 MPNN / BoltzIF -->
+        <article class="engine-card" data-category="invfold">
+          <div class="engine-top">
+            <span class="mono engine-num">03</span>
+            <span class="dot-tag mono"><span class="dot dot-cyan"></span>INVERSE FOLDING · vPROT v0.2</span>
+          </div>
+          <h3>vprot-mpnn / AbMPNN / BoltzIF</h3>
+          <p class="engine-sub">Standalone fused CUDA &amp; Metal single- and tied multi-state sequence design across ProteinMPNN, SolubleMPNN, AbMPNN, and BoltzIF.</p>
+          <div class="metric-pair">
+            <div class="metric-cell">
+              <strong class="mono">0.0 diff</strong>
+              <span>Bit-exact FP32 greedy</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">9,444 seq/s</strong>
+              <span>Batched CUDA throughput</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">1,523 seq/s</strong>
+              <span>Apple Silicon Metal</span>
+            </div>
+          </div>
+          <div class="engine-footer">
+            <span class="mono ref-tag">Single- &amp; Multi-State Tied</span>
+            <a href="https://vbio-project.github.io/vprot/engines/rfantibody/" target="_blank" rel="noopener noreferrer" class="card-link mono">Guide ↗</a>
+          </div>
+        </article>
+
+        <!-- 04 BindCraft2 -->
+        <article class="engine-card" data-category="design">
+          <div class="engine-top">
+            <span class="mono engine-num">04</span>
+            <span class="dot-tag mono"><span class="dot dot-violet"></span>DIFFERENTIABLE · vPROT v0.2</span>
+          </div>
+          <h3>vprot-bindcraft2</h3>
+          <p class="engine-sub">Differentiable AF2-Multimer/PTM hallucination via native <code>_core</code> nanobind &amp; XLA FFI kernels paired with resident <code>vprot-af2</code> refolding.</p>
+          <div class="metric-pair">
+            <div class="metric-cell">
+              <strong class="mono">cos 1.0000</strong>
+              <span>Metal FP32 grad parity</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">54 / 54</strong>
+              <span>CUDA GPU verification gate</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">XLA FFI</strong>
+              <span>CUDA &amp; Metal native</span>
+            </div>
+          </div>
+          <div class="engine-footer">
+            <span class="mono ref-tag">Upstream: PacesaLab/BindCraft2</span>
+            <a href="https://vbio-project.github.io/vprot/engines/bindcraft2/" target="_blank" rel="noopener noreferrer" class="card-link mono">Guide ↗</a>
+          </div>
+        </article>
+
+        <!-- 05 Germinal -->
+        <article class="engine-card" data-category="design">
+          <div class="engine-top">
+            <span class="mono engine-num">05</span>
+            <span class="dot-tag mono"><span class="dot dot-violet"></span>HALLUCINATION · vPROT v0.2</span>
+          </div>
+          <h3>vprot-germinal &amp; germinal-multi</h3>
+          <p class="engine-sub">100% PyRosetta-free single- and multi-target antibody hallucination combining differentiable AF2, multi-state AbMPNN, and GPU Amber99SB relax.</p>
+          <div class="metric-pair">
+            <div class="metric-cell">
+              <strong class="mono">3.41&times;–4.67&times;</strong>
+              <span>vs upstream JAX</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">13.2&times;</strong>
+              <span>Per-traj vprot-abmpnn</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">p = 0.978</strong>
+              <span>Blind pDockQ2 parity</span>
+            </div>
+          </div>
+          <div class="engine-footer">
+            <span class="mono ref-tag">0% PyRosetta Dependency</span>
+            <a href="https://vbio-project.github.io/vprot/engines/germinal/" target="_blank" rel="noopener noreferrer" class="card-link mono">Guide ↗</a>
+          </div>
+        </article>
+
+        <!-- 06 Relax -->
+        <article class="engine-card" data-category="structure">
+          <div class="engine-top">
+            <span class="mono engine-num">06</span>
+            <span class="dot-tag mono"><span class="dot dot-amber"></span>RELAXATION · vPROT v0.2</span>
+          </div>
+          <h3>vprot-relax</h3>
+          <p class="engine-sub">Zero-dependency native CUDA &amp; Metal Amber99SB GPU energy minimizer + PyRosetta-free interface biophysics scorer (dSASA, SC, H-bonds).</p>
+          <div class="metric-pair">
+            <div class="metric-cell">
+              <strong class="mono">93 ms</strong>
+              <span>Warm GPU CUDA (102 ms HTTP)</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">256 ms</strong>
+              <span>Apple Silicon Metal</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">0</strong>
+              <span>Steric violations</span>
+            </div>
+          </div>
+          <div class="engine-footer">
+            <span class="mono ref-tag">Amber99SB · OpenMM-Free</span>
+            <a href="https://vbio-project.github.io/vprot/engines/germinal/" target="_blank" rel="noopener noreferrer" class="card-link mono">Guide ↗</a>
+          </div>
+        </article>
+
+        <!-- 07 Structure Predictors -->
+        <article class="engine-card" data-category="structure">
+          <div class="engine-top">
+            <span class="mono engine-num">07</span>
+            <span class="dot-tag mono"><span class="dot dot-amber"></span>STRUCTURE · vPROT v0.2</span>
+          </div>
+          <h3>vprot-rf2 / boltz2 / af2</h3>
+          <p class="engine-sub">Resident structure prediction &amp; refolding workers exposed through the exact same Hub CLI, Python client, and VRAM-managed serving pool.</p>
+          <div class="metric-pair">
+            <div class="metric-cell">
+              <strong class="mono">RF2_Ab</strong>
+              <span>Native antibody folding</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">Boltz-2</strong>
+              <span>Resident cf-af3 daemon</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">AF2</strong>
+              <span>Resident cf-af2 multimer</span>
+            </div>
+          </div>
+          <div class="engine-footer">
+            <span class="mono ref-tag">Unified Hub &amp; Serving Pool</span>
+            <a href="https://vbio-project.github.io/vprot/SERVING_ARCHITECTURE/" target="_blank" rel="noopener noreferrer" class="card-link mono">Serving ↗</a>
+          </div>
+        </article>
+
+        <!-- 08 vDNA -->
+        <article class="engine-card engine-preview" data-category="genomics">
+          <div class="engine-top">
+            <span class="mono engine-num">08</span>
+            <span class="dot-tag mono"><span class="dot dot-emerald"></span>GENOMICS · COMING SOON</span>
+          </div>
+          <h3>vDNA</h3>
+          <p class="engine-sub">Free, open-source native GPU inference engine for DNA and genomic foundation models — built on the shared vBio resident serving stack.</p>
+          <div class="metric-pair">
+            <div class="metric-cell">
+              <strong class="mono">Coming Soon</strong>
+              <span>Public release in prep</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">Native GPU</strong>
+              <span>Shared vBio architecture</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">Apache 2.0</strong>
+              <span>Free &amp; open source</span>
+            </div>
+          </div>
+          <div class="engine-footer">
+            <span class="mono ref-tag">DNA Foundation Models · Coming Soon</span>
+            <a href="https://github.com/vbio-project" target="_blank" rel="noopener noreferrer" class="card-link mono">Follow Org ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Upcoming v0.3 Expansion Bar -->
+      <div class="v03-banner">
+        <div class="v03-left">
+          <span class="dot-tag mono"><span class="dot dot-cyan"></span>IN PROGRESS · vPROT v0.3 (CUDA &amp; METAL VERIFIED, AMD ROCm IN BRING-UP)</span>
+          <p>13 new native engines expanding across pLMs, inverse folding, all-atom diffusion, and differentiable binder design:</p>
+        </div>
+        <div class="v03-chips mono">
+          <span>ESM-C</span>
+          <span>ProGen2</span>
+          <span>ESM-IF1</span>
+          <span>Caliby</span>
+          <span>RFdiffusion1</span>
+          <span>AF2-IG</span>
+          <span>PXDesign</span>
+          <span>Genie 3</span>
+          <span>Proteina-Complexa</span>
+          <span>AtlasFold</span>
+          <span>RFdiffusion3</span>
+          <span>ESMFold2-Inv</span>
+          <span>Mosaic</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Together: End-to-End Pipelines (inspired by openscienceinfra.com) -->
+    <section class="section-band" id="pipelines">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow mono">WORKS TOGETHER</span>
+            <h2 class="section-title">From target PDB to ranked binder.</h2>
+            <p class="section-desc">Resident workers share packed <code>.cudw</code> weights, <code>.qv</code> Quiver streams, and a single VRAM-managed pool — zero process thrashing between stages.</p>
+          </div>
+          <div class="pill-group" role="tablist" aria-label="Select workflow pipeline">
+            <button type="button" class="cfg-pill active" data-pipeline="rfantibody">Antibody Design</button>
+            <button type="button" class="cfg-pill" data-pipeline="boltzgen">All-Atom Binder</button>
+            <button type="button" class="cfg-pill" data-pipeline="germinal">Hallucination</button>
+            <button type="button" class="cfg-pill" data-pipeline="serve">Multi-Model Serve</button>
+          </div>
+        </div>
+
+        <div class="stage-grid" id="stageGrid"></div>
+      </div>
+    </section>
+
+    <!-- Verified Benchmarks & Oracle Parity -->
+    <section class="section container" id="benchmarks">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow mono">REPRODUCIBLE BENCHMARKS</span>
+          <h2 class="section-title">Audited across 4 GPU architectures.</h2>
+          <p class="section-desc">Every figure below is generated directly from sealed, claim-protected shards comparing <code>vProt v0.2</code> against upstream reference implementations on identical GPUs.</p>
+        </div>
+        <div class="pill-group" role="tablist" aria-label="Benchmark view">
+          <button type="button" class="cfg-pill active" data-bench="charts">Charts</button>
+          <button type="button" class="cfg-pill" data-bench="table">4-Arch Yield Table</button>
+          <button type="button" class="cfg-pill" data-bench="parity">Oracle Parity</button>
+        </div>
+      </div>
+
+      <!-- Charts View -->
+      <div class="bench-panel active" id="bench-charts">
+        <div class="chart-grid">
+          <figure class="chart-card">
+            <img src="assets/vprot_speedups.png" alt="vProt Native CUDA Speedups Across Protein Foundation Model Families" loading="lazy" />
+            <figcaption>
+              <strong>Native CUDA Speedups Across Model Families</strong>
+              <span class="mono">Paired same-GPU comparison vs upstream PyTorch / JAX references</span>
+            </figcaption>
+          </figure>
+
+          <figure class="chart-card">
+            <img src="assets/vprot_serving_latency.png" alt="Resident Multi-Model Serving: Warm Steady-State HTTP Latency and 4-Arch Soak" loading="lazy" />
+            <figcaption>
+              <strong>Resident Serving Soak (1,000 Requests / Arch)</strong>
+              <span class="mono">7.81&times;–13.51&times; vs cold CLI · 596 MiB VMM physical page trim</span>
+            </figcaption>
+          </figure>
+
+          <figure class="chart-card">
+            <img src="assets/long_horizon_iso_budget_yield.png" alt="Multi-Architecture Iso-GPU-Budget Trajectory Yield" loading="lazy" />
+            <figcaption>
+              <strong>Iso-GPU-Budget Yield (A100 · L40S · H200 · Blackwell)</strong>
+              <span class="mono">40,320 BoltzGen-1 · 13,000 RFantibody · 400 Germinal trajectories</span>
+            </figcaption>
+          </figure>
+
+          <figure class="chart-card">
+            <img src="assets/long_horizon_oracle_parity.png" alt="High-Throughput End-to-End Oracle Parity" loading="lazy" />
+            <figcaption>
+              <strong>End-to-End Statistical Oracle Parity (L40S sm_89)</strong>
+              <span class="mono">Two-sample KS &amp; Mann-Whitney U parity across all 3 design pipelines</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 4-Arch Yield Table View -->
+      <div class="bench-panel" id="bench-table">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>GPU Architecture</th>
+                <th>BoltzGen-1 Yield<br /><span class="th-sub">10,080 designs/arch</span></th>
+                <th>RFantibody Yield<br /><span class="th-sub">T=50, 10 recycles</span></th>
+                <th>Germinal Yield<br /><span class="th-sub">105-step hallucination</span></th>
+                <th>vprot serve Soak<br /><span class="th-sub">1,000 reqs vs cold CLI</span></th>
+                <th>Peak VRAM Drift</th>
+              </tr>
+            </thead>
+            <tbody class="mono">
+              <tr>
+                <td class="td-label"><strong>A100-SXM4-80GB</strong><span>sm_80 · Ampere</span></td>
+                <td><span class="val-hi">2.07&times;</span> <span class="val-sub">(128.0 des/m)</span></td>
+                <td><span class="val-hi">3.23&times;</span> <span class="val-sub">(p50 28.0s)</span></td>
+                <td><span class="val-hi">2.70&times;</span> <span class="val-sub">(p50 103.7s)</span></td>
+                <td><span class="val-hi">7.81&times;</span> <span class="val-sub">(17.6 req/s)</span></td>
+                <td>0.00 MiB/min</td>
+              </tr>
+              <tr>
+                <td class="td-label"><strong>NVIDIA L40S</strong><span>sm_89 · Ada</span></td>
+                <td><span class="val-hi">1.45&times;</span> <span class="val-sub">(150.4 des/m)</span></td>
+                <td><span class="val-hi">2.92&times;</span> <span class="val-sub">(p50 24.6s)</span></td>
+                <td><span class="val-hi">3.12&times;</span> <span class="val-sub">(p50 134.1s)</span></td>
+                <td><span class="val-hi">8.55&times;</span> <span class="val-sub">(25.2 req/s)</span></td>
+                <td>0.00 MiB/min</td>
+              </tr>
+              <tr>
+                <td class="td-label"><strong>NVIDIA H200</strong><span>sm_90 · Hopper</span></td>
+                <td><span class="val-hi">1.82&times;</span> <span class="val-sub">(245.1 des/m)</span></td>
+                <td><span class="val-hi">2.81&times;</span> <span class="val-sub">(p50 16.7s)</span></td>
+                <td><span class="val-hi">2.50&times;</span> <span class="val-sub">(p50 46.8s)</span></td>
+                <td><span class="val-hi">13.51&times;</span> <span class="val-sub">(17.4 req/s)</span></td>
+                <td>0.00 MiB/min</td>
+              </tr>
+              <tr>
+                <td class="td-label"><strong>RTX PRO 6000</strong><span>sm_120 · Blackwell</span></td>
+                <td><span class="val-hi">1.35&times;</span> <span class="val-sub">(204.0 des/m)</span></td>
+                <td><span class="val-hi">10,000 trajs</span> <span class="val-sub">(p50 15.4s)*</span></td>
+                <td><span class="val-hi">3.45&times;</span> <span class="val-sub">(p50 50.8s)</span></td>
+                <td><span class="val-hi">8.33&times;</span> <span class="val-sub">(26.7 req/s)</span></td>
+                <td>0.00 MiB/min</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">* Upstream RFantibody (cu118/DGL) does not support Blackwell <code>sm_120</code>; vProt ran 10,000 native trajectories across 50 sealed shards. Source: <a href="https://vbio-project.github.io/vprot/LONG_HORIZON_BENCHMARK/" target="_blank" rel="noopener noreferrer">LONG_HORIZON_BENCHMARK.md ↗</a></p>
+      </div>
+
+      <!-- Oracle Parity View -->
+      <div class="bench-panel" id="bench-parity">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Pipeline</th>
+                <th>Paired Sample Size</th>
+                <th>Verified Parity Result (vProt vs Upstream Reference)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-label"><strong>RFantibody</strong><span class="mono">RFdiff → MPNN → RF2_Ab</span></td>
+                <td class="mono">N=100 shared-BB<br />300 vs 300 E2E</td>
+                <td>Shared-BB <code>--fast</code> vs <code>--exact</code>: <strong>100.00%</strong> CDR identity, <code>|ΔpLDDT| = 0.00010</code>, <code>0.134 &Aring;</code> RMSD. E2E binder hit rate (<code>i_pAE &lt; 10</code>): <strong>2.33% (7/300)</strong> vs <strong>2.33% (7/300)</strong>.</td>
+              </tr>
+              <tr>
+                <td class="td-label"><strong>BoltzGen-1 + BoltzIF</strong><span class="mono">500-step + cf-af2 refold</span></td>
+                <td class="mono">256 vs 256 designs<br />128 vs 128 refolds</td>
+                <td>Cyclic closure <strong>3.807 &Aring;</strong> vs <strong>3.807 &Aring;</strong> (<code>MWU p = 0.657</code>), <strong>0%</strong> steric clashes, BoltzIF entropy <code>3.186</code> vs <code>3.200</code> (<code>KS p = 0.174</code>), refolded <code>ipTM</code> (<code>MWU p = 0.989</code>) &amp; <code>pLDDT</code> (<code>KS p = 0.526</code>).</td>
+              </tr>
+              <tr>
+                <td class="td-label"><strong>Germinal</strong><span class="mono">105-step + blind refold</span></td>
+                <td class="mono">50 vs 50 seed-matched<br />trajectories</td>
+                <td>Hallucination <code>ipTM</code> p50 <strong>0.7499</strong> vs <strong>0.7495</strong> (<code>MWU p = 0.161</code>); blind-refold <code>pDockQ2</code> <strong>0.0107</strong> vs <strong>0.0107</strong> (<code>MWU p = 0.978</code>), H-bonds (<code>p = 0.912</code>), zero-clash <strong>78%</strong> vs <strong>68%</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Full methodology and per-metric KS / Mann-Whitney U / Wasserstein-1 statistics: <a href="https://vbio-project.github.io/vprot/ORACLE_PARITY_REPORT/" target="_blank" rel="noopener noreferrer">ORACLE_PARITY_REPORT.md ↗</a></p>
+      </div>
+    </section>
+
+    <!-- Universal Hardware & Systems Compatibility (inspired by vllm.ai) -->
+    <section class="section-band" id="hardware">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow mono">UNIVERSAL COMPATIBILITY</span>
+          <h2 class="section-title">From a MacBook Pro to an H200 cluster.</h2>
+          <p class="section-desc">One CLI, one weight format (<code>.cudw</code>), and one precision contract across datacenter and local accelerators.</p>
+        </div>
+
+        <div class="compat-grid">
+          <div class="compat-card">
+            <div class="compat-head">
+              <h3>Hardware Backends</h3>
+              <span class="mono compat-sub">Native GPU execution</span>
+            </div>
+            <ul class="hw-list">
+              <li class="hw-row hw-primary">
+                <div>
+                  <strong>NVIDIA CUDA GPUs</strong>
+                  <span class="mono">Ampere sm_80 · Ada sm_89 · Hopper sm_90 · Blackwell sm_120 · DGX Spark sm_121</span>
+                </div>
+                <span class="status-pill status-live mono">LIVE · PREBUILT</span>
+              </li>
+              <li class="hw-row">
+                <div>
+                  <strong>Apple Silicon Metal</strong>
+                  <span class="mono">M1 / M2 / M3 / M4 Unified Memory · Xcode CLT only · MTLMathModeSafe</span>
+                </div>
+                <span class="status-pill status-live mono">LIVE</span>
+              </li>
+              <li class="hw-row">
+                <div>
+                  <strong>AMD ROCm / HIP</strong>
+                  <span class="mono">CDNA1 MI100 (gfx908) · CDNA2 MI210 (gfx90a) · CDNA3 MI300X (gfx942) · RDNA3</span>
+                </div>
+                <span class="status-pill status-dev mono">v0.3 IN PROGRESS</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compat-card">
+            <div class="compat-head">
+              <h3>Shared vBio Architecture</h3>
+              <span class="mono compat-sub">Zero-bloat systems primitives</span>
+            </div>
+            <div class="arch-grid">
+              <div class="arch-tile">
+                <span class="mono arch-k">WEIGHTS</span>
+                <strong>Packed <code>.cudw</code></strong>
+                <p>Zero-copy mmap weight format shared across CUDA, Metal, and ROCm; fetched from upstream hosts.</p>
+              </div>
+              <div class="arch-tile">
+                <span class="mono arch-k">MEMORY</span>
+                <strong>CUDA VMM Arenas</strong>
+                <p>Virtual memory arenas with idle physical page trimming and zero steady-state VRAM drift.</p>
+              </div>
+              <div class="arch-tile">
+                <span class="mono arch-k">EXECUTION</span>
+                <strong>LruGraphPool</strong>
+                <p>Whole-step GPU graph capture keyed by sequence length buckets for minimal host overhead.</p>
+              </div>
+              <div class="arch-tile">
+                <span class="mono arch-k">SECURITY</span>
+                <strong>Hardened Local Serving</strong>
+                <p>Loopback-bound REST + SSE with CSRF Origin, DNS-rebinding Host, and proxy bypass guards.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy Scroll-Reveal Manifesto + By The Numbers (inspired by openscienceinfra.com) -->
+    <section class="section container" id="philosophy">
+      <span class="eyebrow mono">PHILOSOPHY</span>
+      <p class="manifesto" id="manifestoText">
+        Foundation models for biology shouldn't be trapped behind fragile dependency stacks or closed infrastructure. Every lab — from an Apple Silicon laptop to a university cluster — deserves modular, free, open-source engines that run both direct upstream references and fast native backends with strict parity.
+      </p>
+
+      <div class="numbers-block">
+        <span class="eyebrow mono">BY THE NUMBERS</span>
+        <div class="numbers-grid">
+          <div class="num-item">
+            <strong class="mono">53,700+</strong>
+            <h4>Verified Trajectories</h4>
+            <p>Sealed long-horizon designs &amp; served requests across 87 unique GPUs (A100, L40S, H200, RTX PRO 6000).</p>
+          </div>
+          <div class="num-item">
+            <strong class="mono">0.00018 &Aring;</strong>
+            <h4>Lossless FP32 Parity</h4>
+            <p>Opt-in <code>--exact</code> strict IEEE FP32 verification gate before every Tensor Core / Metal optimization.</p>
+          </div>
+          <div class="num-item">
+            <strong class="mono">13.5&times;</strong>
+            <h4>Peak Serving Speedup</h4>
+            <p>Sustained <code>vprot serve</code> soak vs equal-budget cold CLI, with <code>0.00 MiB/min</code> VRAM drift.</p>
+          </div>
+          <div class="num-item">
+            <strong class="mono">$0 · Apache 2.0</strong>
+            <h4>Free &amp; Open Source</h4>
+            <p>All original C++, CUDA, Metal, and Python code is free under Apache-2.0. Upstream model weights are never bundled or re-licensed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community CTA Banner (inspired by vllm.ai) -->
+    <section class="section container" id="community">
+      <div class="community-card">
+        <div class="community-left">
+          <span class="dot-tag mono"><span class="dot dot-cyan"></span>OPEN SOURCE · ISSUES &amp; PRS WELCOME</span>
+          <h2>Built in the open.<br /><span class="gradient-text">Contributions welcome.</span></h2>
+          <p>Running on a new GPU architecture, university HPC cluster, or custom binder design workflow? Open an issue or send a PR — external contributors get full credit.</p>
+          <div class="social-proof-pills mono">
+            <a href="https://github.com/vbio-project/vprot/stargazers" target="_blank" rel="noopener noreferrer" class="proof-pill">
+              <span class="star-accent">★</span> <strong data-gh-stars>42</strong> <span>Stars</span>
+            </a>
+            <a href="https://github.com/vbio-project/vprot/forks" target="_blank" rel="noopener noreferrer" class="proof-pill">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>
+              <strong data-gh-forks>13</strong> <span>Forks</span>
+            </a>
+            <span class="proof-pill proof-pill-static">Apache 2.0</span>
+          </div>
+        </div>
+        <div class="community-links">
+          <a href="https://github.com/vbio-project/vprot" target="_blank" rel="noopener noreferrer" class="action-row">
+            <div>
+              <strong>vbio-project / vprot</strong>
+              <span>Star, inspect kernels, or open a PR on GitHub</span>
+            </div>
+            <span class="row-arrow">→</span>
+          </a>
+          <a href="https://vbio-project.github.io/vprot/" target="_blank" rel="noopener noreferrer" class="action-row">
+            <div>
+              <strong>Documentation &amp; Guides</strong>
+              <span>Installation, Hub recipes, Serving API &amp; Metal guide</span>
+            </div>
+            <span class="row-arrow">→</span>
+          </a>
+          <a href="https://github.com/vbio-project/vprot/issues" target="_blank" rel="noopener noreferrer" class="action-row">
+            <div>
+              <strong>GitHub Issues &amp; Roadmap</strong>
+              <span>Report cluster friction, parity bugs, or request engines</span>
+            </div>
+            <span class="row-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <img src="assets/vbio-logo.png" class="brand-logo" alt="vBio logo" width="28" height="28" />
+            <span class="brand-name">vBio Project</span>
+          </a>
+          <p>Free and open-source native GPU inference and design engines for AIxBio.</p>
+          <p class="ack">GPU verification supported in part by the University of Pittsburgh Center for Research Computing and Data (<code>RRID:SCR_022735</code>, NIH <code>S10OD028483</code>).</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">PROJECTS &amp; DOCS</h4>
+          <a href="https://github.com/vbio-project/vprot" target="_blank" rel="noopener noreferrer">vProt GitHub ↗</a>
+          <a href="https://vbio-project.github.io/vprot/" target="_blank" rel="noopener noreferrer">vProt Documentation ↗</a>
+          <a href="https://vbio-project.github.io/vprot/SERVING_ARCHITECTURE/" target="_blank" rel="noopener noreferrer">Serving &amp; VMM Guide ↗</a>
+          <a href="https://vbio-project.github.io/vprot/METAL_BACKEND/" target="_blank" rel="noopener noreferrer">Apple Silicon Metal ↗</a>
+          <a href="#engines">vDNA (Coming Soon)</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">BENCHMARKS &amp; LICENSE</h4>
+          <a href="https://vbio-project.github.io/vprot/LONG_HORIZON_BENCHMARK/" target="_blank" rel="noopener noreferrer">4-Arch Long-Horizon Report ↗</a>
+          <a href="https://vbio-project.github.io/vprot/ORACLE_PARITY_REPORT/" target="_blank" rel="noopener noreferrer">Oracle Parity Report ↗</a>
+          <a href="https://vbio-project.github.io/vprot/licensing/" target="_blank" rel="noopener noreferrer">Model Weights &amp; Licenses ↗</a>
+          <a href="https://github.com/vbio-project/vprot/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing Guide ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom mono">
+        <span>Apache License 2.0 (original code only) · Upstream model weights are never bundled or re-licensed</span>
+        <span>vbio.dev · Press ⌘K anywhere</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Command Palette (⌘K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-input-wrap">
+        <span class="mono cmd-prompt">&gt;</span>
+        <input type="text" id="cmdInput" placeholder="Jump to an engine, benchmark, quick start, or docs..." autocomplete="off" />
+        <kbd class="mono">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-footer mono">
+        <span>↑↓ navigate · ↵ open</span>
+        <span>vbio.dev</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Benchmark Charts -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" hidden>
+    <button type="button" class="lightbox-close mono" id="lightboxClose" aria-label="Close chart preview">ESC ✕</button>
+    <img id="lightboxImg" alt="Benchmark chart preview" />
+    <p id="lightboxCaption" class="mono"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
